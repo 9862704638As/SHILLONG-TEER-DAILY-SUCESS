@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>House Number Generator</title>
+<style>
+:root{
+  --primary:#2563eb;
+  --bg:#f3f6fb;
+  --card:#ffffff;
+  --accent:#22c55e;
+}
+body{
+  font-family:Arial, sans-serif;
+  margin:0;
+  padding:0;
+  background:var(--bg);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+.container{
+  background:var(--card);
+  padding:20px;
+  border-radius:14px;
+  box-shadow:0 6px 15px rgba(0,0,0,.1);
+  width:92%;
+  max-width:420px;
+  text-align:center;
+}
+h2{color:var(--primary);margin-bottom:8px}
+input{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+  border-radius:10px;
+  border:1px solid #ccc;
+  font-size:16px;
+}
+button{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  background:var(--primary);
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  font-size:16px;
+  cursor:pointer;
+}
+button:hover{background:#1e40af}
+.results{margin-top:15px;text-align:left}
+.date{margin-top:10px;font-weight:bold;color:#444}
+.house-block{
+  margin-top:12px;
+  padding:12px;
+  background:#f9fbff;
+  border-radius:10px;
+  border-left:4px solid var(--primary);
+}
+.house-title{
+  font-weight:bold;
+  margin-bottom:6px;
+  color:var(--primary);
+}
+.hit{
+  display:inline-block;
+  margin:4px;
+  padding:6px 12px;
+  background:var(--accent);
+  color:#fff;
+  border-radius:8px;
+  font-weight:bold;
+}
+.footer{
+  margin-top:15px;
+  font-size:12px;
+  color:#777;
+}
+
+/* Mobile optimization */
+@media(max-width:480px){
+  h2{font-size:20px}
+  input,button{font-size:14px}
+  .hit{padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>House Number Generator</h2>
+
+<input type="date" id="date">
+<input type="number" id="fr" placeholder="Enter FR">
+<input type="number" id="sr" placeholder="Enter SR">
+
+<button onclick="generateHouse()">Generate House + Reverse Hits</button>
+
+<div class="date" id="showDate"></div>
+<div class="results" id="results"></div>
+
+<div class="footer">For educational purpose only • Logic by Amit Tripura</div>
+</div>
+
+<script>
+function generateHouse(){
+  const fr=parseInt(document.getElementById('fr').value);
+  const sr=parseInt(document.getElementById('sr').value);
+  const date=document.getElementById('date').value;
+  const resultsDiv=document.getElementById('results');
+  const showDate=document.getElementById('showDate');
+
+  resultsDiv.innerHTML='';
+  showDate.innerHTML='';
+
+  if(isNaN(fr)||isNaN(sr)){
+    resultsDiv.innerHTML='<p>Enter valid FR & SR</p>';
+    return;
+  }
+
+  if(date){
+    showDate.innerHTML='Date: '+date;
+  }
+
+  const a=fr%10;
+  const b=sr%10;
+  const c=(fr+sr)%10;
+
+  const houses=[...new Set([a,b,c])];
+
+  houses.forEach(house=>{
+    const block=document.createElement('div');
+    block.className='house-block';
+
+    const title=document.createElement('div');
+    title.className='house-title';
+    title.textContent='House: '+house;
+    block.appendChild(title);
+
+    let hits=new Set();
+
+    while(hits.size<4){
+      let unit=Math.floor(Math.random()*10);
+      let num=house*10 + unit;
+      hits.add(num);
+    }
+
+    hits.forEach(h=>{
+      const span=document.createElement('span');
+      span.className='hit';
+      span.textContent=h;
+      block.appendChild(span);
+    });
+
+    resultsDiv.appendChild(block);
+  });
+}
+</script>
+
+</body>
+</html>
